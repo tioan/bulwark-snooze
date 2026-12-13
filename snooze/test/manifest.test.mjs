@@ -29,7 +29,8 @@ describe('the manifest', () => {
   });
 
   it('asks only for permissions it uses, all of them known', () => {
-    const known = ['email:read', 'email:write', 'ui:message-list', 'ui:toolbar', 'ui:observe', 'admin:config'];
+    const known = ['email:read', 'email:write', 'ui:message-list', 'ui:toolbar', 'ui:observe'];
+    expect(manifest.permissions).not.toContain('admin:config');
     expect(new Set(manifest.permissions).size).toBe(manifest.permissions.length);
     for (const p of manifest.permissions) expect(known).toContain(p);
     // Nothing that sends, forwards or reads attachments, no network.

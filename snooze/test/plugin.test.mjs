@@ -48,7 +48,7 @@ const METHOD_PERMISSION = {
   'email.get': 'email:read',
   'email.updateKeywords': 'email:write',
   'email.move': 'email:write',
-  'config.get': 'admin:config',
+  'config.get': null,
   'ui.setActions': null,
   'ui.openDialog': null,
   'ui.refreshRowBadges': null,

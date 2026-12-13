@@ -14,7 +14,7 @@ node scripts/build.mjs snooze      # snooze/snooze.zip
 
 ## Status
 
-Version 0.1.0. The unit tests and a test of the whole bundled plugin against a stand-in for the host pass. It has **not yet run in a real Bulwark**: the first test in a running webmail with a job on the server is still to do.
+Version 0.1.1, for Bulwark 1.22.2 or newer (the version its calls were checked against). The unit tests and a test of the whole bundled plugin against a stand-in for the host pass. It has **not yet run in a real Bulwark**: the first test in a running webmail with a job on the server is still to do.
 
 ## Files taken from bulwarkmail/plugins
 

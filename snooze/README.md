@@ -57,9 +57,8 @@ The folder name and the prefix are settings of the administrator (below) and hav
 | `email:read` | Reads a message's keywords and folders to change its snooze, lists the folders to find the snooze folder and the Inbox, and shows the badge. This covers every message of the account; the plugin only looks at the ones you act on and at the keywords of the rows in view. |
 | `email:write` | Sets and removes the snooze keyword and `$seen`, and moves the message. |
 | `ui:message-list`, `ui:toolbar` | The buttons: on a row and in the selection toolbar, and in the open message's toolbar. |
-| `admin:config` | Reads the folder and the prefix the administrator set. |
 
-It sends nothing anywhere: no network permission, no message text is read.
+The administrator's folder and prefix are read with `api.config.get()`, which needs no permission. It sends nothing anywhere: no network permission, no message text is read.
 
 ## Limits
 

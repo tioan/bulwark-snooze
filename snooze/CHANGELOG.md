@@ -1,4 +1,8 @@
 # Changelog
+## 0.1.1
+- No `admin:config` permission: reading the settings with `api.config.get()` needs none.
+- Needs Bulwark 1.22.2 or newer, the version the used calls were checked against.
+- LICENSE is the unmodified AGPL-3.0 text, so GitHub detects it.
 
 ## 0.1.0
 
