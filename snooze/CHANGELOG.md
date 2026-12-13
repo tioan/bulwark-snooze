@@ -1,4 +1,6 @@
 # Changelog
+## 0.1.3
+- Ships English and German only. The drafts for the other 32 languages are in `translations-drafts.json` at the root of the repository, not in the plugin, until a native speaker has read them.
 
 ## 0.1.2
 - On a Sunday the dialog offers only "Tomorrow", on a Monday only "In one week": "Next Monday" was the same time.

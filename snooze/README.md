@@ -7,7 +7,7 @@ The plugin does the asking and the filing: you pick a time, it gives the message
 - **Snooze…** on a message row (hover button and right-click menu), in the open message's toolbar and in the selection toolbar. Quick choices: this evening, tomorrow, next Monday (not on a Sunday or a Monday, when that is tomorrow or in one week), in one week. Or any date and time. When the plugin's time zone is not the browser's, the dialog names the zone next to the times.
 - **Change snooze…** and **Bring back now** on a message that is snoozed.
 - A **badge** with the due time on every snoozed row, so the folder reads like a list of what is coming.
-- **34 languages**, the ones Bulwark itself has. The text follows the language you chose in Bulwark.
+- **English and German.** The text follows the language you chose in Bulwark; any other language shows English.
 
 ## What you need on the server
 
@@ -69,7 +69,7 @@ The administrator's folder and prefix are read with `api.config.get()`, which ne
 
 ## Languages
 
-English is the original. The 33 translations are drafts that no native speaker has read yet: if one reads wrong, the fix is a line in [`locales.json`](locales.json) (and a copy into the manifest with `node scripts/sync-locales.mjs`). A language Bulwark has and this plugin lacks falls back through the region (`de-CH`, `de`) to English.
+English is the original and German is read by its author. Drafts for the other 32 languages of Bulwark are in [`translations-drafts.json`](../translations-drafts.json) at the root of the repository; no native speaker has read them yet, so they are not shipped. To ship one, move its entry into [`locales.json`](locales.json) and run `node scripts/sync-locales.mjs`. A language this plugin lacks falls back through the region (`de-CH`, `de`) to English.
 
 ## Development
 
