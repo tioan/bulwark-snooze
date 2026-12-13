@@ -15,6 +15,10 @@ export class SnoozeError extends Error {
 // api.email.move takes at most 100 messages.
 const MOVE_AT_A_TIME = 100;
 
+// api.email.get gives null for a message that is gone, but also when the
+// request failed (no network): the log must not claim more than it knows.
+const NOT_LOADED = 'could not load the message';
+
 const norm = (s) => String(s ?? '').trim().toLowerCase();
 
 /** The folder a path ("Snooze" or "Parent/Snooze") names; null if there is none. */
@@ -72,7 +76,7 @@ export async function schedule(api, cfg, { emailIds, accountId, at }) {
   for (const id of emailIds) {
     try {
       const email = await api.email.get(id, accountId);
-      if (!email) throw new Error('the message is gone');
+      if (!email) throw new Error(NOT_LOADED);
       const change = { [keyword]: true };
       // What the message had before, so a failed move can put it back.
       const before = {};
@@ -121,7 +125,7 @@ export async function bringBack(api, cfg, { emailIds, accountId }) {
   for (const id of emailIds) {
     try {
       const email = await api.email.get(id, accountId);
-      if (!email) throw new Error('the message is gone');
+      if (!email) throw new Error(NOT_LOADED);
       const change = { $seen: false };
       for (const old of snoozeKeywords(cfg.prefix, email.keywords)) change[old.keyword] = false;
       await updateKeywords(api, id, change, accountId);

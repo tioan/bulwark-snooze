@@ -121,9 +121,21 @@ describe('quickChoices', () => {
     expect(at(quickChoices(monday, berlin), 'nextMonday')).toBe(utc(2026, 11, 21, 7, 0));
   });
 
-  it('takes tomorrow when it is Sunday', () => {
+  it('offers only tomorrow, not next Monday as well, when it is Sunday', () => {
     const sunday = zonedToUtc({ year: 2026, month: 12, day: 20, hour: 9, minute: 0 }, berlin);
-    expect(at(quickChoices(sunday, berlin), 'nextMonday')).toBe(utc(2026, 11, 21, 7, 0)); // Monday 21 December, 08:00 Berlin
+    const choices = quickChoices(sunday, berlin);
+    expect(ids(choices)).toEqual(['evening', 'tomorrow', 'nextWeek']);
+    expect(at(choices, 'tomorrow')).toBe(utc(2026, 11, 21, 7, 0)); // Monday 21 December, 08:00 Berlin
+    expect(new Set(choices.map((c) => c.at)).size).toBe(choices.length);
+  });
+
+  it('offers four different times from Tuesday to Saturday', () => {
+    // Tuesday 15 to Saturday 19 December 2026.
+    for (let day = 15; day <= 19; day++) {
+      const choices = quickChoices(zonedToUtc({ year: 2026, month: 12, day, hour: 9, minute: 0 }, berlin), berlin);
+      expect(ids(choices), `December ${day}`).toEqual(['evening', 'tomorrow', 'nextMonday', 'nextWeek']);
+      expect(new Set(choices.map((c) => c.at)).size, `December ${day}`).toBe(4);
+    }
   });
 
   it('uses the zone for what day it is', () => {

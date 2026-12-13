@@ -11,7 +11,7 @@ The plugin does the asking and the filing: you pick a time, it gives the message
 
 ## What you need on the server
 
-A job that moves due mail back. This plugin only sets the keyword; without such a job a snoozed message stays in the folder. Any job works that follows the contract below: it looks at the snooze folder every minute and moves what is due to the Inbox, marks it unread and removes the keyword. The author runs `jmap-snooze`, a small Go program for JMAP mail servers (it is not published yet).
+A job that moves due mail back. This plugin only sets the keyword; without such a job a snoozed message stays in the folder. Any job works that follows the contract below: it looks at the snooze folder every minute and moves what is due to the Inbox, marks it unread and removes the keyword. The author runs [`jmap-snooze`](https://github.com/tioan/jmap-core), a small Go program for JMAP mail servers (MIT); it follows this contract and also reads the date folders.
 
 The snooze folder has to exist in every account. A job may make it (`jmap-snooze` does); otherwise create it by hand. If it is missing, the plugin says so and changes nothing.
 

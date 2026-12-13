@@ -131,6 +131,14 @@ describe('schedule', () => {
     expect(api.mail.get('m3').mailboxIds).toEqual(['snz']);
   });
 
+  it('does not call a message "gone" when it could not be loaded: Bulwark gives null on a network error too', async () => {
+    const api = mailApi({ emails: { m1: {} } });
+    await schedule(api, cfg, { emailIds: ['unloadable'], at });
+    const [, , reason] = api.calls('log.warn')[0].args;
+    expect(reason).toBe('could not load the message');
+    expect(JSON.stringify(api.calls('log.warn'))).not.toMatch(/gone/);
+  });
+
   it('counts a keyword change another plugin stopped as failed, and does not move that message', async () => {
     const stopped = mailApi({
       emails: { m1: {}, m2: {} },
@@ -192,6 +200,13 @@ describe('bringBack', () => {
     const api = mailApi({ emails: { m1: { mailboxIds: ['snz'] }, m3: { mailboxIds: ['snz'] } } });
     const result = await bringBack(api, cfg, { emailIds: ['m1', 'gone', 'm3'] });
     expect(result).toEqual({ done: 2, failed: 1 });
+  });
+
+  it('does not call a message "gone" when it could not be loaded', async () => {
+    const api = mailApi({ emails: {} });
+    const result = await bringBack(api, cfg, { emailIds: ['unloadable'] });
+    expect(result).toEqual({ done: 0, failed: 1 });
+    expect(api.calls('log.warn')[0].args[2]).toBe('could not load the message');
   });
 
   it('says so when the account has no Inbox', async () => {

@@ -1,6 +1,6 @@
 # bulwark-snooze
 
-The **snooze** plugin for [Bulwark Webmail](https://github.com/bulwarkmail/webmail): put a message aside until a date and time, and it comes back to your inbox, unread, when the time has come. A job on the mail server brings it back, so it works with the browser closed.
+The **snooze** plugin for [Bulwark Webmail](https://github.com/bulwarkmail/webmail): put a message aside until a date and time, and it comes back to your inbox, unread, when the time has come. A job on the mail server brings it back, so it works with the browser closed. The job is [`jmap-snooze`](https://github.com/tioan/jmap-core).
 
 What it does, how to set it up and the contract with the job are in [`snooze/README.md`](snooze/README.md).
 

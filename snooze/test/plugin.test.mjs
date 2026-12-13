@@ -258,6 +258,20 @@ describe('snoozing', () => {
     expect(host.api.calls('ui.openDialog')[0].args[0].extraProps.zone).toBe('America/New_York');
   });
 
+  it('tells the dialog when the zone of the setting is not a zone, and uses the zone of the user in Bulwark', async () => {
+    const bad = setup({ settings: { timeZone: 'Mars/Olympus' }, timeZone: 'America/New_York' });
+    await bad.plugin.activate(bad.api);
+    await bad.plugin.hooks.onAction({ actionId: 'snooze', context: { emailId: 'm1' } });
+    expect(bad.api.calls('ui.openDialog')[0].args[0].extraProps).toMatchObject({ zone: 'America/New_York', badZone: 'Mars/Olympus' });
+
+    for (const settings of [{ timeZone: 'Asia/Tokyo' }, { timeZone: '' }, {}]) {
+      const fine = setup({ settings, timeZone: 'America/New_York' });
+      await fine.plugin.activate(fine.api);
+      await fine.plugin.hooks.onAction({ actionId: 'snooze', context: { emailId: 'm1' } });
+      expect(fine.api.calls('ui.openDialog')[0].args[0].extraProps.badZone, JSON.stringify(settings)).toBe('');
+    }
+  });
+
   it('hands the hours of the settings to the dialog', async () => {
     const { api, plugin } = setup({ settings: { morningHour: 7, eveningHour: 19 } });
     await plugin.activate(api);

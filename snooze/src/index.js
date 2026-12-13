@@ -88,6 +88,7 @@ async function ask(emailIds, accountId, change) {
       current,
       change,
       zone: prefs.zone,
+      badZone: prefs.badZone,
       morningHour: prefs.morningHour,
       eveningHour: prefs.eveningHour,
       now: Date.now(),

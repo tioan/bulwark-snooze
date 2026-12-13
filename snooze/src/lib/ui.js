@@ -3,16 +3,24 @@
 // the footer. It hands the time back through onResult({ at }) or onResult(null).
 import { createElement as h, useState } from 'react';
 import { Alert, DialogButtons, Field, Input, Button, Row, Stack, Text } from '@plugin-host/ui';
-import { formatWhen, fromInputs, quickChoices, toInputs } from './time.js';
+import { browserZone, formatWhen, fromInputs, quickChoices, toInputs } from './time.js';
 
 /** The dialog component, for the 'plugin-dialog' slot. */
 export function makeDialog(api) {
   const t = (key, vars) => api.i18n.t(key, vars);
 
   return function SnoozeDialog({
-    onResult, count = 1, current = null, zone = 'UTC', morningHour = 8, eveningHour = 18, now = Date.now(), change = false,
+    onResult, count = 1, current = null, zone = 'UTC', badZone = '', localZone = browserZone(),
+    morningHour = 8, eveningHour = 18, now = Date.now(), change = false,
   }) {
     const locale = api.i18n.dateLocale ?? api.i18n.locale;
+    // A time in another zone than the browser's is named, or it reads as the
+    // browser's own: "8:00 AM" could be New York.
+    const named = zone !== localZone;
+    const when = (ms, options) => {
+      const text = formatWhen(ms, zone, locale, options);
+      return named ? `${text} (${zone})` : text;
+    };
     const choices = quickChoices(now, zone, { morningHour, eveningHour });
     const start = current && current > now ? current : choices.find((c) => c.id === 'tomorrow').at;
     const initial = toInputs(start, zone);
@@ -25,20 +33,21 @@ export function makeDialog(api) {
 
     return h(Stack, null,
       h(Text, null, t(count === 1 ? 'dialog.intro.one' : 'dialog.intro.many', { count })),
+      badZone ? h(Alert, { tone: 'warning' }, t('dialog.badZone', { zone: badZone, used: zone })) : null,
       h(Stack, null,
         choices.map((c) => h(Button, {
           key: c.id,
           variant: 'secondary',
           onClick: () => pick({ at: c.at }),
-        }, `${t(`dialog.quick.${c.id}`)} · ${formatWhen(c.at, zone, locale)}`))),
+        }, `${t(`dialog.quick.${c.id}`)} · ${when(c.at)}`))),
       h(Text, null, t('dialog.custom')),
       h(Row, null,
         h(Field, { label: t('dialog.date') },
           h(Input, { type: 'date', value: date, onChange: (e) => setDate(e.target.value) })),
-        h(Field, { label: t('dialog.time') },
+        h(Field, { label: named ? `${t('dialog.time')} (${zone})` : t('dialog.time') },
           h(Input, { type: 'time', value: time, onChange: (e) => setTime(e.target.value) }))),
       valid
-        ? h(Text, { tone: 'muted' }, t('dialog.preview', { when: formatWhen(at, zone, locale, { long: true }) }))
+        ? h(Text, { tone: 'muted' }, t('dialog.preview', { when: when(at, { long: true }) }))
         : h(Alert, { tone: 'warning' }, t('dialog.past')),
       h(DialogButtons, {
         buttons: [

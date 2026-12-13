@@ -18,7 +18,8 @@ function open(props = {}, apiOptions = {}) {
   const api = fakeApi({ translations: manifest.locales, locale: 'en', dateLocale: 'en', ...apiOptions });
   const Dialog = makeDialog(api);
   const onResult = vi.fn();
-  render(h(Dialog, { onResult, zone, now, ...props }));
+  // The browser is in the zone of the plugin unless a test says otherwise.
+  render(h(Dialog, { onResult, zone, localZone: zone, now, ...props }));
   return { onResult, api };
 }
 
@@ -104,6 +105,42 @@ describe('the snooze dialog', () => {
     cleanup();
     open({ count: 7 });
     expect(screen.getByText('Choose when these 7 messages come back to your inbox.')).toBeTruthy();
+  });
+
+  it('does not name the zone when it is the one of the browser', () => {
+    open();
+    expect(screen.queryByText(/Europe\/Berlin/)).toBeNull();
+    expect(screen.getByLabelText('Time')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /^Tomorrow · .*8:00 AM$/ })).toBeTruthy();
+  });
+
+  it('names the zone on the quick choices, the time field and the "Comes back" line when it is not the one of the browser', () => {
+    const newYork = 'America/New_York';
+    open({ zone: newYork, localZone: zone, now: zonedToUtc({ year: 2026, month: 12, day: 12, hour: 15, minute: 0 }, newYork) });
+    for (const label of ['This evening', 'Tomorrow', 'Next Monday', 'In one week']) {
+      expect(screen.getByRole('button', { name: new RegExp(`^${label} · .*\\d:00 [AP]M \\(America/New_York\\)$`) })).toBeTruthy();
+    }
+    expect(screen.getByLabelText('Time (America/New_York)').value).toBe('08:00');
+    expect(screen.getByText(/^Comes back .*8:00 AM \(America\/New_York\)\.$/)).toBeTruthy();
+  });
+
+  it('hands back the instant in the zone of the plugin, whatever the zone of the browser', () => {
+    const newYork = 'America/New_York';
+    const { onResult } = open({ zone: newYork, localZone: zone, now: zonedToUtc({ year: 2026, month: 12, day: 12, hour: 15, minute: 0 }, newYork) });
+    fireEvent.click(screen.getByRole('button', { name: /^Tomorrow/ }));
+    expect(onResult).toHaveBeenCalledWith({ at: zonedToUtc({ year: 2026, month: 12, day: 13, hour: 8, minute: 0 }, newYork) });
+  });
+
+  it('says that a zone from the settings is not valid, and which zone is used instead', () => {
+    open({ badZone: 'Mars/Olympus' });
+    expect(screen.getByText('The time zone “Mars/Olympus” in the plugin settings is not valid. Times are shown in Europe/Berlin instead.')).toBeTruthy();
+    // The dialog still works.
+    fireEvent.click(screen.getByRole('button', { name: /^Tomorrow/ }));
+  });
+
+  it('shows no hint when the zone is fine', () => {
+    open();
+    expect(screen.queryByText(/is not valid/)).toBeNull();
   });
 
   it('speaks the language of the user', () => {

@@ -111,6 +111,7 @@ describe('the translations', () => {
     expect(placeholders(en['toast.partial'])).toEqual(['done', 'failed', 'total']);
     expect(placeholders(en['toast.noFolder'])).toEqual(['folder']);
     expect(placeholders(en['badge.title'])).toEqual(['when']);
+    expect(placeholders(en['dialog.badZone'])).toEqual(['used', 'zone']);
   });
 
   it('are the keys the code asks for, and every key is used', () => {

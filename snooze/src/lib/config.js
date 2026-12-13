@@ -35,6 +35,9 @@ export function readPrefs(api) {
   const zone = [own, host].find((name) => name && isZone(name)) ?? browserZone();
   return {
     zone,
+    // The name in the plugin's own setting when Intl does not know it, so the
+    // dialog can say that it is not used.
+    badZone: own && !isZone(own) ? own : '',
     morningHour: hour(settings.morningHour, 8),
     eveningHour: hour(settings.eveningHour, 18),
     locale: api.i18n?.dateLocale ?? api.i18n?.locale ?? 'en',
