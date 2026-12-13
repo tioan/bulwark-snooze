@@ -4,7 +4,7 @@ Put a message aside until a date and time. It comes back to your inbox, unread, 
 
 The plugin does the asking and the filing: you pick a time, it gives the message a keyword with that time and moves it into a snooze folder. A job on the mail server moves it back when the time has come. Nothing waits in your browser, so a snoozed message comes back with Bulwark closed, on every device.
 
-- **Snooze…** on a message row (hover button and right-click menu), in the open message's toolbar and in the selection toolbar. Quick choices: this evening, tomorrow, next Monday, in one week. Or any date and time.
+- **Snooze…** on a message row (hover button and right-click menu), in the open message's toolbar and in the selection toolbar. Quick choices: this evening, tomorrow, next Monday (not on a Sunday, when that is tomorrow), in one week. Or any date and time. When the plugin's time zone is not the browser's, the dialog names the zone next to the times.
 - **Change snooze…** and **Bring back now** on a message that is snoozed.
 - A **badge** with the due time on every snoozed row, so the folder reads like a list of what is coming.
 - **34 languages**, the ones Bulwark itself has. The text follows the language you chose in Bulwark.
@@ -46,7 +46,7 @@ The folder name and the prefix are settings of the administrator (below) and hav
 
 | Setting | Default | What |
 | --- | --- | --- |
-| Time zone | empty | A name such as `Europe/Berlin`. Empty: the zone you set in Bulwark where this version tells it, else the browser's. |
+| Time zone | empty | A name such as `Europe/Berlin`. Empty: the zone you set in Bulwark where this version tells it, else the browser's. A name that is not a zone is ignored, and the dialog says so. |
 | Morning hour | 8 | The hour of "Tomorrow", "Next Monday" and "In one week". |
 | Evening hour | 18 | The hour of "This evening". It is left out once it is over. |
 
