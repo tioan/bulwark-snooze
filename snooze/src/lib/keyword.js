@@ -1,6 +1,5 @@
 // The snooze keyword: the contract between this plugin and whatever brings
-// the mail back (jmap-snooze, https://github.com/tioan/nixlab, or any job that
-// reads the same keyword).
+// the mail back (a job on the mail server that reads the same keyword).
 //
 // A snoozed message carries one keyword with the time it comes back: the
 // prefix, the date as YYYYMMDD, the letter t and the time as HHMM, always in

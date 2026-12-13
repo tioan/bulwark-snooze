@@ -9,8 +9,8 @@ process.env.TZ = 'America/Los_Angeles';
 
 const utc = (...args) => Date.UTC(...args);
 
-// The same cases as the Go job that brings the mail back (pkgs/jmap-core/cmd/
-// jmap-snooze/snooze_test.go): the two must agree on what a keyword means.
+// The same cases as the tests of the Go job that brings the mail back
+// (jmap-snooze): the two must agree on what a keyword means.
 describe('parseDueKeyword', () => {
   const cases = [
     ['valid', 'snooze-20261220t0900', utc(2026, 11, 20, 9, 0)],
