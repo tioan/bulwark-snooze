@@ -101,8 +101,8 @@ const clampHour = (h, fallback) => (Number.isInteger(h) && h >= 0 && h <= 23 ? h
 
 /**
  * The quick choices at `now`: this evening (only while it is still ahead),
- * tomorrow morning, the next Monday morning (not on a Sunday, when that is
- * tomorrow), a week from now in the morning. Returns [{ id, at }] in that order.
+ * tomorrow morning, the next Monday morning (not on a Sunday or a Monday,
+ * when that is tomorrow or in a week), a week from now in the morning. Returns [{ id, at }] in that order.
  */
 export function quickChoices(now, zone, { morningHour = 8, eveningHour = 18 } = {}) {
   const morning = clampHour(morningHour, 8);
@@ -114,8 +114,9 @@ export function quickChoices(now, zone, { morningHour = 8, eveningHour = 18 } = 
   if (tonight > now) choices.push({ id: 'evening', at: tonight });
   choices.push({ id: 'tomorrow', at: at(addDays(today, 1), morning) });
   const untilMonday = ((1 - today.weekday + 7) % 7) || 7;
-  // On a Sunday the next Monday is tomorrow: one button is enough.
-  if (untilMonday > 1) choices.push({ id: 'nextMonday', at: at(addDays(today, untilMonday), morning) });
+  // On a Sunday the next Monday is tomorrow, on a Monday it is in one week:
+  // one button is enough.
+  if (untilMonday > 1 && untilMonday < 7) choices.push({ id: 'nextMonday', at: at(addDays(today, untilMonday), morning) });
   choices.push({ id: 'nextWeek', at: at(addDays(today, 7), morning) });
   return choices;
 }

@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.1.2
-- On a Sunday the dialog offers only "Tomorrow": "Next Monday" was the same time.
+- On a Sunday the dialog offers only "Tomorrow", on a Monday only "In one week": "Next Monday" was the same time.
 - When the plugin's time zone is not the browser's, the dialog names the zone on the quick choices, the time field and the "Comes back" line.
 - A time zone in the settings that is not a zone is no longer ignored in silence: the dialog says so and which zone it uses instead.
 - A message that could not be loaded is logged as "could not load the message", not "the message is gone": Bulwark also gives nothing on a network error.
