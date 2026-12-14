@@ -115,7 +115,7 @@
       "toast.broughtBack": "Wieder im Posteingang",
       "toast.partial": "{done} von {total} erledigt, {failed} fehlgeschlagen",
       "toast.failed": "Zurückstellen hat nicht funktioniert",
-      "toast.noFolder": "Der Ordner „{folder}“ existiert nicht. Bitte die Administration, ihn anzulegen.",
+      "toast.noFolder": "Der Ordner „{folder}“ existiert nicht. Bitte den Administrator, ihn anzulegen.",
       "toast.noInbox": "Dein Konto hat keinen Posteingang.",
       "badge.title": "Zurückgestellt bis {when}"
     }
