@@ -1,0 +1,11 @@
+name: release
+on:
+  push:
+    tags: ['v[0-9]*']
+permissions:
+  contents: write
+jobs:
+  release:
+    uses: tioan/.github/.github/workflows/release.yml@910bbd5cc3308e522b3306d5e814f81def8c91a6
+    with:
+      changelog: snooze/CHANGELOG.md
