@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.4 (2026-12-17)
+
+The folder `snooze/` is self-contained. Nothing changes in how the plugin works.
+
+- The tests pass in a copy of the folder alone, as in bulwarkmail/plugins. The checks of the translation drafts and of the locale sync script moved to `scripts/test/` of tioan/bulwark-snooze.
+- The README links the translation drafts and the sync script in tioan/bulwark-snooze instead of by a path outside the folder.
+
 ## 0.1.3 (2026-12-14)
 
 English and German only, and fixes for the quick choices and the time zone.

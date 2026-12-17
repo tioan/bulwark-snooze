@@ -69,7 +69,7 @@ The administrator's folder and prefix are read with `api.config.get()`, which ne
 
 ## Languages
 
-English is the original and German is read by its author. Drafts for the other 32 languages of Bulwark are in [`translations-drafts.json`](../translations-drafts.json) at the root of the repository; no native speaker has read them yet, so they are not shipped. To ship one, move its entry into [`locales.json`](locales.json) and run `node scripts/sync-locales.mjs`. A language this plugin lacks falls back through the region (`de-CH`, `de`) to English.
+English is the original and German is read by its author. Drafts for the other 32 languages of Bulwark are in [`translations-drafts.json`](https://github.com/tioan/bulwark-snooze/blob/main/translations-drafts.json) at the root of [tioan/bulwark-snooze](https://github.com/tioan/bulwark-snooze); no native speaker has read them yet, so they are not shipped. To ship one, move its entry into [`locales.json`](locales.json) and run [`scripts/sync-locales.mjs`](https://github.com/tioan/bulwark-snooze/blob/main/scripts/sync-locales.mjs) from that repository. A language this plugin lacks falls back through the region (`de-CH`, `de`) to English.
 
 ## Development
 
@@ -79,7 +79,7 @@ The plugin is bundled by `scripts/build.mjs` of the repository (the script of [b
 npm install
 npm test                          # unit tests and the whole plugin against a stand-in for the host
 node scripts/build.mjs snooze     # snooze/snooze.zip: manifest.json and index.js
-node scripts/sync-locales.mjs     # after editing snooze/locales.json: copies it into the manifest
+node scripts/sync-locales.mjs     # in tioan/bulwark-snooze, after editing snooze/locales.json: copies it into the manifest
 ```
 
 | Path | What |

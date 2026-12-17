@@ -1,24 +1,16 @@
-import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import locales from '../locales.json' with { type: 'json' };
 import manifest from '../manifest.json' with { type: 'json' };
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SRC = path.join(ROOT, 'snooze', 'src');
+// This suite reads nothing outside the plugin folder, so it also passes in a
+// copy of the folder alone (as in bulwarkmail/plugins).
+const SRC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src');
 
-// The languages of Bulwark itself (locales/ of bulwarkmail/webmail, 2026-12-12).
-const BULWARK_LANGUAGES = [
-  'ar', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'et', 'fa', 'fr', 'he', 'hu', 'it', 'ja', 'ko', 'lv', 'mn',
-  'nb', 'nl', 'nn', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sv', 'th', 'tr', 'uk', 'vi', 'zh-TW', 'zh',
-];
-
-// Languages that ship in the manifest. The other languages of Bulwark have a
-// draft in translations-drafts.json (not shipped) until someone has read it.
+// The languages that ship in the manifest.
 const SHIPPED = ['de', 'en'];
-const drafts = JSON.parse(readFileSync(path.join(ROOT, 'translations-drafts.json'), 'utf8'));
-const tables = { ...manifest.locales, ...drafts };
 const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
 describe('the manifest', () => {
@@ -69,19 +61,16 @@ describe('the manifest', () => {
     expect(manifest.settingsSchema.eveningHour.default).toBe(18);
   });
 
-  it('is in step with locales.json (node scripts/sync-locales.mjs)', () => {
-    expect(() => execFileSync('node', [path.join(ROOT, 'scripts', 'sync-locales.mjs'), '--check'], { stdio: 'pipe' })).not.toThrow();
+  it('carries the texts of locales.json', () => {
+    expect(manifest.locales).toEqual(locales);
   });
 });
 
 describe('the translations', () => {
   const en = manifest.locales.en;
 
-  it('ship for English and German only, drafts keep the other languages of Bulwark', () => {
+  it('ship for English and German only', () => {
     expect(Object.keys(manifest.locales).sort()).toEqual(SHIPPED);
-    expect(Object.keys(drafts).filter((tag) => SHIPPED.includes(tag))).toEqual([]);
-    expect(Object.keys(tables).sort()).toEqual([...BULWARK_LANGUAGES].sort());
-    for (const tag of Object.keys(tables)) expect(tag).toMatch(/^[a-z]{2,3}(-[A-Z][A-Za-z]{1,3})?$/);
   });
 
   it('are within the limits of the host', () => {
@@ -89,9 +78,9 @@ describe('the translations', () => {
     for (const table of Object.values(manifest.locales)) expect(Object.keys(table).length).toBeLessThanOrEqual(2000);
   });
 
-  for (const tag of BULWARK_LANGUAGES.filter((t) => t !== 'en')) {
+  for (const tag of SHIPPED.filter((t) => t !== 'en')) {
     it(`${tag} has the same keys as English, no empty text, and the same placeholders`, () => {
-      const table = tables[tag];
+      const table = manifest.locales[tag];
       expect(Object.keys(table).sort()).toEqual(Object.keys(en).sort());
       for (const [key, text] of Object.entries(table)) {
         expect(typeof text, `${tag} ${key}`).toBe('string');
@@ -105,8 +94,8 @@ describe('the translations', () => {
     // A key that stays the same as English in a language is allowed for words
     // that really are the same ("Date" in a language that borrows it), so
     // count rather than forbid: a table that is mostly English is a mistake.
-    for (const tag of BULWARK_LANGUAGES.filter((t) => t !== 'en')) {
-      const same = Object.keys(en).filter((key) => tables[tag][key] === en[key]);
+    for (const tag of SHIPPED.filter((t) => t !== 'en')) {
+      const same = Object.keys(en).filter((key) => manifest.locales[tag][key] === en[key]);
       expect(same.length, `${tag} left ${same.join(', ')} in English`).toBeLessThan(8);
     }
   });
