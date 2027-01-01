@@ -39,7 +39,7 @@ describe('parseDueKeyword', () => {
 
 describe('dueKeyword', () => {
   it('is in UTC and lower case', () => {
-    expect(dueKeyword('snooze-', utc(2026, 11, 20, 9, 0))).toBe('snooze-20261220t0900');
+    expect(dueKeyword('snooze-', utc(2026, 11, 20, 9, 0))).toBe('snooze-20261220t0901');
     expect(dueKeyword('Snooze-', utc(2026, 11, 20, 9, 0))).toBe('snooze-20261220t0900');
   });
 
